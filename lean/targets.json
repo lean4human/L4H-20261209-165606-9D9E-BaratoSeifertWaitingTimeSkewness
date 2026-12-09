@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165606-9D9E-BaratoSeifertWaitingTimeSkewness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Barato and Seifert asked whether higher-order waiting-time moments detect departures from a single enzyme cycle more effectively in arbitrary networks. This question takes the comparison between skewness and randomness. The thresholds for a single cycle are $2$ for skewness and $1$ for randomness.\n\nStart at the reset state $r$ and measure the time until the first marked product-release transition $p\\to r$. For the matrix formulation, let $G$ have diagonal entries $G_{ii}=-\\sum_{j\\ne i}k_{ij}$. For $i\\ne j$, put $G_{ij}=k_{ij}$ except that the marked entry $G_{pr}$ is set to zero. This removes the transition at which the clock stops while retaining its rate in the total exit rate. Put $A=-G$ and define the moment vectors and the moments at reset by\n$$\nm_0=\\mathbf 1,\\qquad m_{n+1}=(n+1)A^{-1}m_n,\\qquad t_n=m_n(r).\n$$\nWrite\n$$\nv=t_2-t_1^2,\\qquad\n\\mathcal R=\\frac{v}{t_1^2},\\qquad\n\\mathcal S=\\frac{t_3-3t_1v-t_1^3}{(\\sqrt v)^3}.\n$$\nFor every network satisfying the hypotheses, does $\\mathcal S\\le 2$ imply $\\mathcal R\\le 1$?",
+          "title": "Barato–Seifert’s waiting-time skewness and randomness ordering",
+          "value": "The implication tests whether waiting-time skewness can flag every network that the randomness parameter flags as more complex than a single cycle."
+        },
+        "zh": {
+          "statement": "Barato 与 Seifert 提问，在任意酶反应网络中，等待时间的高阶矩是否能更有效地识别网络偏离单一循环。本题考察偏度与随机性参数的比较。单循环的偏度阈值为 $2$，随机性参数阈值为 $1$。\n\n从复位状态 $r$ 出发，等待至首次发生标记的产物释放跃迁 $p\\to r$。在矩阵表述中，令 $G$ 的对角元为 $G_{ii}=-\\sum_{j\\ne i}k_{ij}$。对 $i\\ne j$，令 $G_{ij}=k_{ij}$，其中标记项 $G_{pr}$ 置零。这样去掉了使计时结束的跃迁，并在总离开速率中保留其速率。令 $A=-G$，以如下递推定义矩向量及从复位状态出发的各阶矩\n$$\nm_0=\\mathbf 1,\\qquad m_{n+1}=(n+1)A^{-1}m_n,\\qquad t_n=m_n(r).\n$$\n定义方差、随机性参数与偏度\n$$\nv=t_2-t_1^2,\\qquad\n\\mathcal R=\\frac{v}{t_1^2},\\qquad\n\\mathcal S=\\frac{t_3-3t_1v-t_1^3}{(\\sqrt v)^3}.\n$$\n对每个满足假设的网络，$\\mathcal S\\le 2$ 是否蕴含 $\\mathcal R\\le 1$？",
+          "title": "Barato–Seifert 的等待时间偏度与随机性参数次序问题",
+          "value": "该命题检验偏度能否识别所有已由随机性参数判定为超出单循环结构的反应网络。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andre C. Barato",
+          "Udo Seifert"
+        ],
+        "locator": "arXiv:1510.03279v1, PDF p. 4, paragraph discussing Fig. 2(b), ending “It remains as an open question whether this property is true for arbitrary networks that do not consist of a single cycle.” The skewness–randomness implication is the numerical comparison stated in the paragraph just before the discussion of Fig. 2(b). PDF p. 2, Eqs. (3)–(5), gives the definitions.",
+        "path": "README.md",
+        "prior_credit": "Barato and Seifert obtained numerical evidence in the four-state schemes of Fig. 2. The fixed TrureTuring declaration WaitingTimeRandomnessSkewnessRefutation.result refutes the matrix formulation of the universal skewness–randomness implication with an eight-state, two-route network. The archive gives the first-passage interpretation for this witness and explains the time normalization.",
+        "revision": "7c67c6eb9bdeeb902556351587e3b088b47966e9",
+        "sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56"
+      },
+      "state": "preparing",
+      "target_digest": "c65811c4d8ba13ce9c7423b6ada9ff22c9f3aa47e1d2780920fdf90b00d9141b"
+    }
+  }
 }
