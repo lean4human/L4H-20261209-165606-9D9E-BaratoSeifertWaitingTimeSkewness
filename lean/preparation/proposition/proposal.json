@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The quantifiers range over $m\\in\\mathbb N$, real rate arrays $k$ on pairs of states in $\\mathrm{Fin}(m)$, and marked release and reset endpoints $p,r\\in\\mathrm{Fin}(m)$. Off-diagonal rates are nonnegative, $k_{pr}>0$, every state can reach $p$ by positive-rate steps (including the length-zero path at $p$), and $v>0$.",
+      "id": "finite-network",
+      "lean_fragment": "def BaratoSeifertWaitingTime.IsNetwork {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : Prop :=\n  (∀ i j, i ≠ j → 0 ≤ k i j) ∧ 0 < k p r ∧\n    ∀ i, Relation.ReflTransGen (fun i j => 0 < k i j) i p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start at the reset state $r$ and measure the time until the first marked product-release transition $p\\to r$. For the matrix formulation, let $G$ have diagonal entries $G_{ii}=-\\sum_{j\\ne i}k_{ij}$. For $i\\ne j$, put $G_{ij}=k_{ij}$ except that the marked entry $G_{pr}$ is set to zero. This removes the transition at which the clock stops while retaining its rate in the total exit rate.",
+      "id": "marked-generator",
+      "lean_fragment": "noncomputable def BaratoSeifertWaitingTime.cemetery {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i = j then -(∑ l, if i = l then 0 else k i l)\n    else if i = p ∧ j = r then 0 else k i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $A=-G$ and define the moment vectors and the moments at reset by\n$$\nm_0=\\mathbf 1,\\qquad m_{n+1}=(n+1)A^{-1}m_n,\\qquad t_n=m_n(r).\n$$",
+      "id": "reset-moments",
+      "lean_fragment": "noncomputable def BaratoSeifertWaitingTime.moment {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℕ → Fin m → ℝ :=\n  Nat.rec (fun _ => 1)\n    (fun n v => ((n + 1 : ℕ) : ℝ) • ((-(BaratoSeifertWaitingTime.cemetery k p r))⁻¹ *ᵥ v))\n\nnoncomputable def BaratoSeifertWaitingTime.variance {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  BaratoSeifertWaitingTime.moment k p r 2 r - (BaratoSeifertWaitingTime.moment k p r 1 r)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "v=t_2-t_1^2,\\qquad\n\\mathcal R=\\frac{v}{t_1^2},\\qquad",
+      "id": "variance-and-randomness",
+      "lean_fragment": "noncomputable def BaratoSeifertWaitingTime.variance {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  BaratoSeifertWaitingTime.moment k p r 2 r - (BaratoSeifertWaitingTime.moment k p r 1 r)^2\n\nnoncomputable def BaratoSeifertWaitingTime.randomness {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  BaratoSeifertWaitingTime.variance k p r / (BaratoSeifertWaitingTime.moment k p r 1 r)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal S=\\frac{t_3-3t_1v-t_1^3}{(\\sqrt v)^3}.",
+      "id": "skewness",
+      "lean_fragment": "noncomputable def BaratoSeifertWaitingTime.skewness {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  (BaratoSeifertWaitingTime.moment k p r 3 r -\n    3 * BaratoSeifertWaitingTime.moment k p r 1 r * BaratoSeifertWaitingTime.variance k p r -\n    (BaratoSeifertWaitingTime.moment k p r 1 r)^3) /\n    (Real.sqrt (BaratoSeifertWaitingTime.variance k p r))^3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every network satisfying the hypotheses, does $\\mathcal S\\le 2$ imply $\\mathcal R\\le 1$?",
+      "id": "threshold-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (k : Fin m → Fin m → ℝ) (p r : Fin m),\n    BaratoSeifertWaitingTime.IsNetwork k p r →\n    0 < BaratoSeifertWaitingTime.variance k p r →\n    BaratoSeifertWaitingTime.skewness k p r ≤ 2 →\n    BaratoSeifertWaitingTime.randomness k p r ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c67c6eb9bdeeb902556351587e3b088b47966e9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states a universal implication for finite rate networks using moments at reset from a generator killed at marked release. Its negation is witnessed by positive variance, skewness at most two and randomness above one.",
+      "credit": "Andre C. Barato and Udo Seifert reported the ordering numerically for the examples in Figure 2 and asked about arbitrary networks on page 4 of arXiv:1510.03279v1. The TrureTuring project supplied the fixed eight-state matrix refutation and documented the witness’s waiting-time interpretation.",
+      "motivation": "A waiting-time statistic above its single-cycle upper threshold can reveal a more complex enzyme network. The comparison asks whether skewness always detects every departure detected by randomness.",
+      "statement": "Barato and Seifert asked whether higher-order waiting-time moments detect departures from a single enzyme cycle more effectively in arbitrary networks. This question takes the comparison between skewness and randomness. The thresholds for a single cycle are $2$ for skewness and $1$ for randomness.\n\nStart at the reset state $r$ and measure the time until the first marked product-release transition $p\\to r$. For the matrix formulation, let $G$ have diagonal entries $G_{ii}=-\\sum_{j\\ne i}k_{ij}$. For $i\\ne j$, put $G_{ij}=k_{ij}$ except that the marked entry $G_{pr}$ is set to zero. This removes the transition at which the clock stops while retaining its rate in the total exit rate. Put $A=-G$ and define the moment vectors and the moments at reset by\n$$\nm_0=\\mathbf 1,\\qquad m_{n+1}=(n+1)A^{-1}m_n,\\qquad t_n=m_n(r).\n$$\nWrite\n$$\nv=t_2-t_1^2,\\qquad\n\\mathcal R=\\frac{v}{t_1^2},\\qquad\n\\mathcal S=\\frac{t_3-3t_1v-t_1^3}{(\\sqrt v)^3}.\n$$\nFor every network satisfying the hypotheses, does $\\mathcal S\\le 2$ imply $\\mathcal R\\le 1$?",
+      "title": "Barato–Seifert’s waiting-time skewness and randomness ordering"
+    },
+    "zh": {
+      "contribution": "冻结目标以标记释放处终止的生成矩阵定义复位点处的等待时间矩，并陈述有限速率网络上的全称蕴含。反例具有正方差、偏度至多为二而随机性参数大于一。",
+      "credit": "Andre C. Barato 与 Udo Seifert 在 arXiv:1510.03279v1 第 4 页报告了图 2 模型的数值比较，并提出任意网络的推广问题。TrureTuring 提供八状态矩阵否证，档案记载该反例的等待时间解释。",
+      "motivation": "等待时间统计量超过单循环上阈值时，可识别更复杂的酶反应网络。本题问偏度能否识别随机性参数所能识别的每一次偏离。",
+      "statement": "Barato 与 Seifert 提问，在任意酶反应网络中，等待时间的高阶矩是否能更有效地识别网络偏离单一循环。本题考察偏度与随机性参数的比较。单循环的偏度阈值为 $2$，随机性参数阈值为 $1$。\n\n从复位状态 $r$ 出发，等待至首次发生标记的产物释放跃迁 $p\\to r$。在矩阵表述中，令 $G$ 的对角元为 $G_{ii}=-\\sum_{j\\ne i}k_{ij}$。对 $i\\ne j$，令 $G_{ij}=k_{ij}$，其中标记项 $G_{pr}$ 置零。这样去掉了使计时结束的跃迁，并在总离开速率中保留其速率。令 $A=-G$，以如下递推定义矩向量及从复位状态出发的各阶矩\n$$\nm_0=\\mathbf 1,\\qquad m_{n+1}=(n+1)A^{-1}m_n,\\qquad t_n=m_n(r).\n$$\n定义方差、随机性参数与偏度\n$$\nv=t_2-t_1^2,\\qquad\n\\mathcal R=\\frac{v}{t_1^2},\\qquad\n\\mathcal S=\\frac{t_3-3t_1v-t_1^3}{(\\sqrt v)^3}.\n$$\n对每个满足假设的网络，$\\mathcal S\\le 2$ 是否蕴含 $\\mathcal R\\le 1$？",
+      "title": "Barato–Seifert 的等待时间偏度与随机性参数次序问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165606-9D9E-BaratoSeifertWaitingTimeSkewness",
+  "review_scope": {
+    "boundary_cases": "Fin zero has no endpoints. Diagonal rates are ignored by the matrix and any positive diagonal path steps can be deleted. Coincident endpoints leave a zero-row-sum generator whose singular inverse gives zero variance, so the strict variance guard excludes that case.",
+    "correspondence": {
+      "conclusion": "The bound S ≤ 2 is an antecedent and R ≤ 1 is its consequent, after the network and variance hypotheses. A witness to the negation has R > 1 and S ≤ 2 on the same admissible network.",
+      "correspondence": "The matrix target encodes the skewness–randomness branch of the published detection question. The fixed archive connects its concrete matrix witness to the paper’s waiting time to common irreversible release and normalizes the release rate by scaling time.",
+      "definitions": "Equations (3)–(5) supply raw moments, randomness and standardized skewness. Equations (18)–(19) and Supplement I identify the common product step. The archive specifies the killed row generator and reset-point recursion for the fixed matrix formulation.",
+      "hypotheses": "The target requires nonnegative off-diagonal rates, positive marked release rate, reflexive reachability of the release origin from each state along positive rates, and positive variance.",
+      "reviewer": "site-review-XwOVVehvAC8Au6zCazroAUGzJxDXIgsGlzdDchzJvrc",
+      "scope": "This registration covers skewness versus randomness on finite marked-release networks. Comparisons involving kurtosis, unicyclic endpoint estimates, and the universal ordering within either particular Figure 2 topology have their own scope.",
+      "source_statement": "Page 4 of arXiv:1510.03279v1 reports S at most two implying R at most one for the numerical models and ends the Figure 2 discussion by asking whether the detection ordering extends to arbitrary networks outside a single cycle."
+    },
+    "dependencies": "The target imports Mathlib’s matrix and real square-root modules. The reference solution imports the frozen Target and the fixed TrureTuring declaration. The archive’s probability interpretation and scale normalization supply the source interpretation of the witness.",
+    "domains": "The quantifiers bind a natural state count, a real rate on every ordered pair of Fin states, and two Fin endpoints. The computation uses real moments and the real square root. The particular statistics are dimensionless under positive time scaling.",
+    "nonvacuity": "The recorded Fin 8 witness has reset 0 and release origin 7, with finite positive first moment 33/100 and positive variance 2257/10000. Its skewness satisfies the antecedent, and its randomness exceeds the consequent bound.",
+    "preparer": "site-publication-7c67c6eb9bdeeb902556351587e3b088b47966e9",
+    "reviewer": "site-review-XwOVVehvAC8Au6zCazroAUGzJxDXIgsGlzdDchzJvrc",
+    "source_sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56",
+    "target_digest": "c65811c4d8ba13ce9c7423b6ada9ff22c9f3aa47e1d2780920fdf90b00d9141b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andre C. Barato",
+      "Udo Seifert"
+    ],
+    "locator": "arXiv:1510.03279v1, PDF p. 4, paragraph discussing Fig. 2(b), ending “It remains as an open question whether this property is true for arbitrary networks that do not consist of a single cycle.” The skewness–randomness implication is the numerical comparison stated in the paragraph just before the discussion of Fig. 2(b). PDF p. 2, Eqs. (3)–(5), gives the definitions.",
+    "path": "README.md",
+    "prior_credit": "Barato and Seifert obtained numerical evidence in the four-state schemes of Fig. 2. The fixed TrureTuring declaration WaitingTimeRandomnessSkewnessRefutation.result refutes the matrix formulation of the universal skewness–randomness implication with an eight-state, two-route network. The archive gives the first-passage interpretation for this witness and explains the time normalization.",
+    "revision": "7c67c6eb9bdeeb902556351587e3b088b47966e9",
+    "sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56"
+  },
+  "source_digest": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56",
+  "sources": {
+    "README.md": {
+      "sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Block\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators Matrix\n\n/-- Row-source generator killed at the marked product release. -/\nnoncomputable def BaratoSeifertWaitingTime.cemetery {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i = j then -(∑ l, if i = l then 0 else k i l)\n    else if i = p ∧ j = r then 0 else k i j\n\n/-- First-passage moment vectors, indexed by the initial state. -/\nnoncomputable def BaratoSeifertWaitingTime.moment {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℕ → Fin m → ℝ :=\n  Nat.rec (fun _ => 1)\n    (fun n v => ((n + 1 : ℕ) : ℝ) • ((-(BaratoSeifertWaitingTime.cemetery k p r))⁻¹ *ᵥ v))\n\nnoncomputable def BaratoSeifertWaitingTime.variance {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  BaratoSeifertWaitingTime.moment k p r 2 r - (BaratoSeifertWaitingTime.moment k p r 1 r)^2\n\nnoncomputable def BaratoSeifertWaitingTime.randomness {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  BaratoSeifertWaitingTime.variance k p r / (BaratoSeifertWaitingTime.moment k p r 1 r)^2\n\nnoncomputable def BaratoSeifertWaitingTime.skewness {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : ℝ :=\n  (BaratoSeifertWaitingTime.moment k p r 3 r -\n    3 * BaratoSeifertWaitingTime.moment k p r 1 r * BaratoSeifertWaitingTime.variance k p r -\n    (BaratoSeifertWaitingTime.moment k p r 1 r)^3) /\n    (Real.sqrt (BaratoSeifertWaitingTime.variance k p r))^3\n\ndef BaratoSeifertWaitingTime.IsNetwork {m : ℕ}\n    (k : Fin m → Fin m → ℝ) (p r : Fin m) : Prop :=\n  (∀ i j, i ≠ j → 0 ≤ k i j) ∧ 0 < k p r ∧\n    ∀ i, Relation.ReflTransGen (fun i j => 0 < k i j) i p\n\n/-- Does the unicyclic skewness threshold imply the unicyclic randomness threshold? -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (k : Fin m → Fin m → ℝ) (p r : Fin m),\n    BaratoSeifertWaitingTime.IsNetwork k p r →\n    0 < BaratoSeifertWaitingTime.variance k p r →\n    BaratoSeifertWaitingTime.skewness k p r ≤ 2 →\n    BaratoSeifertWaitingTime.randomness k p r ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "c65811c4d8ba13ce9c7423b6ada9ff22c9f3aa47e1d2780920fdf90b00d9141b"
+  },
+  "target_id": "proposition"
+}

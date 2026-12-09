@@ -24,6 +24,30 @@
           "value": "该命题检验偏度能否识别所有已由随机性参数判定为超出单循环结构的反应网络。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin zero has no endpoints. Diagonal rates are ignored by the matrix and any positive diagonal path steps can be deleted. Coincident endpoints leave a zero-row-sum generator whose singular inverse gives zero variance, so the strict variance guard excludes that case.",
+        "correspondence": {
+          "conclusion": "The bound S ≤ 2 is an antecedent and R ≤ 1 is its consequent, after the network and variance hypotheses. A witness to the negation has R > 1 and S ≤ 2 on the same admissible network.",
+          "correspondence": "The matrix target encodes the skewness–randomness branch of the published detection question. The fixed archive connects its concrete matrix witness to the paper’s waiting time to common irreversible release and normalizes the release rate by scaling time.",
+          "definitions": "Equations (3)–(5) supply raw moments, randomness and standardized skewness. Equations (18)–(19) and Supplement I identify the common product step. The archive specifies the killed row generator and reset-point recursion for the fixed matrix formulation.",
+          "hypotheses": "The target requires nonnegative off-diagonal rates, positive marked release rate, reflexive reachability of the release origin from each state along positive rates, and positive variance.",
+          "reviewer": "site-review-XwOVVehvAC8Au6zCazroAUGzJxDXIgsGlzdDchzJvrc",
+          "scope": "This registration covers skewness versus randomness on finite marked-release networks. Comparisons involving kurtosis, unicyclic endpoint estimates, and the universal ordering within either particular Figure 2 topology have their own scope.",
+          "source_statement": "Page 4 of arXiv:1510.03279v1 reports S at most two implying R at most one for the numerical models and ends the Figure 2 discussion by asking whether the detection ordering extends to arbitrary networks outside a single cycle."
+        },
+        "dependencies": "The target imports Mathlib’s matrix and real square-root modules. The reference solution imports the frozen Target and the fixed TrureTuring declaration. The archive’s probability interpretation and scale normalization supply the source interpretation of the witness.",
+        "domains": "The quantifiers bind a natural state count, a real rate on every ordered pair of Fin states, and two Fin endpoints. The computation uses real moments and the real square root. The particular statistics are dimensionless under positive time scaling.",
+        "evidence": {
+          "audit_sha256": "234685fd593fb53fb46501e2699b3c31d5325c46b0857cae87b7b6c1228c3fb7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f72d7e935cd832c0d4d4be5e50c2e115025be37c48b5f2d13a43519b89a75498"
+        },
+        "nonvacuity": "The recorded Fin 8 witness has reset 0 and release origin 7, with finite positive first moment 33/100 and positive variance 2257/10000. Its skewness satisfies the antecedent, and its randomness exceeds the consequent bound.",
+        "preparer": "site-publication-7c67c6eb9bdeeb902556351587e3b088b47966e9",
+        "reviewer": "site-review-XwOVVehvAC8Au6zCazroAUGzJxDXIgsGlzdDchzJvrc",
+        "source_sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56",
+        "target_digest": "c65811c4d8ba13ce9c7423b6ada9ff22c9f3aa47e1d2780920fdf90b00d9141b"
+      },
       "source": {
         "authors": [
           "Andre C. Barato",
@@ -35,7 +59,7 @@
         "revision": "7c67c6eb9bdeeb902556351587e3b088b47966e9",
         "sha256": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c65811c4d8ba13ce9c7423b6ada9ff22c9f3aa47e1d2780920fdf90b00d9141b"
     }
   }
