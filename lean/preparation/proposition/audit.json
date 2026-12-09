@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A length-zero path is available at p. Positive self steps may be deleted and diagonal rates are ignored by the generator. If p equals r, no off-diagonal entry is killed and zero variance follows from the singular inverse.",
+      "clause": "finite-network",
+      "conclusion": "These conditions specify the common admissible domain for both thresholds. Reachability is directed toward the release origin p, and the observed moments start at the reset endpoint r.",
+      "definitions": "The predicate IsNetwork combines the rate sign condition, positive release rate and the reflexive transitive closure of the positive-rate relation from every state to the release origin.",
+      "dependencies": "Relation.ReflTransGen is the closure used in both the frozen target and the fixed upstream claim. The network assumptions and the positivity guard are explicit premises of the implication.",
+      "hypotheses": "Nonnegativity applies only off the diagonal and the release rate is strictly positive. Each state must reach p, and the target separately assumes strictly positive variance.",
+      "nonvacuity": "The fixed eight-state witness has a positive release rate from state 7 to state 0 and positive-rate paths from every state to state 7, as certified by the upstream network lemma.",
+      "quantifiers": "The frozen target quantifies over every natural state count, each function from pairs of Fin states to the reals, and both marked endpoints in that Fin type.",
+      "scope_and_credit": "The finite rate-array domain is the archive’s matrix formulation of the common-product-release setting in Supplement I. The witness has distinct endpoints and a physically irreversible marked release.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal case has priority in Lean and the README places the exception in the off-diagonal case. If p equals r, the row sums vanish and the resulting zero variance excludes that endpoint choice.",
+      "clause": "marked-generator",
+      "conclusion": "Killing the marked flow while retaining its exit hazard records first release. In the case of distinct endpoints the lost row mass occurs precisely in the row of the release origin.",
+      "definitions": "The diagonal is the negative sum of all off-diagonal outgoing rates, including the marked release from p. The entry in row p and column r is killed in the off-diagonal branch.",
+      "dependencies": "The source writes the generator in column-probability form in Eq. (2) and Supplement Eq. (S10). The frozen recursion uses the row-source convention for functions on initial states.",
+      "hypotheses": "The rate hypotheses allow absent transitions with rate zero, and require the designated rate k at p and r to be positive. The generator definition itself is total on arrays.",
+      "nonvacuity": "The upstream witness has release coordinates (7, 0). Its original exit rate from state 7 is 25, which remains in the diagonal after killing that off-diagonal entry.",
+      "quantifiers": "For each choice of rate array and endpoints, the generator formula determines every entry as a function of its row-source and column-destination indices.",
+      "scope_and_credit": "The common product step comes from Barato and Seifert’s Eqs. (18)–(19) and Supplement I. The archive supplies the killed row-generator convention used in the fixed matrix formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero every component is one. The recurrence uses Mathlib’s total matrix inverse. At a singular matrix this inverse is zero, which makes the positive-order moments and variance zero.",
+      "clause": "reset-moments",
+      "conclusion": "Taking the entry at r yields the moments of the first release for the documented witness, corresponding to the raw moments of the completion-time law in Eq. (3).",
+      "definitions": "Nat.rec initializes the all-ones vector and multiplies by the inverse of the negative row generator at the successor step, with the real scalar n plus one.",
+      "dependencies": "The Lean step uses the Mathlib matrix-vector multiplication notation and a natural-to-real scalar cast. The archive derives the witness’s recursion from conditioning on the first holding time.",
+      "hypotheses": "The recursion defines a total Lean function for any array. For the source interpretation of the witness the negative killed generator is invertible, and the release time has finite moments.",
+      "nonvacuity": "The upstream moment certificate records 33/100, 1673/5000 and 234843/500000 for the first three moments at reset state zero, with an invertible witness matrix.",
+      "quantifiers": "The recursive index ranges over the natural numbers and the moment vector assigns a value to each initial state. Each scalar t_n is the entry for the fixed reset state r.",
+      "scope_and_credit": "Equation (3) defines probabilistic moments. The frozen target uses the archive’s matrix recursion, and the archive gives the probabilistic identification for the fixed witness as a mathematical argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Variance zero is excluded by the target. Lean real division is total, and the waiting-time witness’s positive mean gives a strictly positive squared denominator.",
+      "clause": "variance-and-randomness",
+      "conclusion": "The Lean randomness definition gives precisely the statistic R compared to the upper unicyclic threshold of one from Eq. (11).",
+      "definitions": "The variance is the second raw moment minus the square of the first. Randomness divides that variance by the square of the first moment, as in Eq. (4).",
+      "dependencies": "Both quantities use the same moment recursion and evaluation at r. The displayed fraction and the frozen Lean quotient use the same second power of the first moment.",
+      "hypotheses": "The target guards on positive variance. The documented waiting-time witness has a positive first moment, so the ordinary real ratio is defined there.",
+      "nonvacuity": "The fixed witness has first moment 33/100 and variance 2257/10000. Upstream randomness_gt certifies that the resulting ratio exceeds one.",
+      "quantifiers": "For the same arbitrary rate data and same reset endpoint, the definition takes the first two raw moments at that endpoint and forms one real randomness value.",
+      "scope_and_credit": "Barato and Seifert give the variance and randomness convention in Eq. (4) and the unicyclic upper threshold in Eq. (11). The witness’s strict inequality belongs to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent three applies to the entire square root of the variance. The strict variance hypothesis excludes the zero-standard-deviation case from the implication.",
+      "clause": "skewness",
+      "conclusion": "The displayed quotient equals the standardized third central moment in Eq. (5). It occupies the antecedent of the frozen comparison at the threshold two.",
+      "definitions": "The numerator is the third raw moment minus three times the first moment times the variance minus the cube of the first moment. The denominator is the cube of the variance square root.",
+      "dependencies": "The Lean calculation uses the first and third moments at reset r and Real.sqrt of the same variance used for randomness. The paper writes the standard deviation as sigma.",
+      "hypotheses": "The strict variance assumption makes the square root and its cube positive, so the ratio uses the usual positive standard deviation of the completion-time law.",
+      "nonvacuity": "The fixed witness has positive variance 2257/10000, and upstream skewness_le proves that its standardized third central moment is at most two.",
+      "quantifiers": "The skewness value is computed for each of the same finite rate arrays and marked endpoints used in the network predicate and the randomness definition.",
+      "scope_and_credit": "Barato and Seifert give skewness in Eq. (5) and report the threshold two in Eq. (12). TrureTuring certifies the skewness bound for the specific counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality endpoints of both thresholds are included. The paper discusses extensions beyond single cycles, whose allowance in the matrix quantifier adds no physical counterexample from an ordinary single cycle by Eq. (11).",
+      "clause": "threshold-implication",
+      "conclusion": "The non-strict consequent is randomness at most one. Its negation on a witness is strict randomness greater than one with skewness at most two.",
+      "definitions": "Skewness and randomness use a common killed generator and common reset-state moments. The thresholds are the reported single-cycle upper values from Eqs. (11) and (12).",
+      "dependencies": "The frozen definition unfolds to the same implication as upstream claim at the pinned commit. Upstream result proves the negation of claim and is cited in the disproof direction.",
+      "hypotheses": "The implication is conditioned on IsNetwork and positive variance. The final antecedent is the non-strict inequality skewness at most two.",
+      "nonvacuity": "The fixed result applies a putative universal implication to Fin 8 and the certified network, variance and skewness premises, contradicting its strict lower bound on witness randomness.",
+      "quantifiers": "The universal quantifiers bind m, the rate array k, and both endpoints p and r before the network, variance and skewness premises.",
+      "scope_and_credit": "The paper reports numerical evidence for Figure 2 and explicitly asks about arbitrary networks. This target isolates the skewness–randomness comparison. TrureTuring supplies the disproof of that branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f72d7e935cd832c0d4d4be5e50c2e115025be37c48b5f2d13a43519b89a75498",
+  "repository": "lean4human/L4H-20261209-165606-9D9E-BaratoSeifertWaitingTimeSkewness",
+  "reviewer_operation": "site-review-XwOVVehvAC8Au6zCazroAUGzJxDXIgsGlzdDchzJvrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript specifies the entire skewness–randomness comparison, from the finite rate domain and the marked release to the killed generator, reset moments, positive variance and threshold direction. The paper supplies the raw-moment statistics in Eqs. (3)–(5), bounds in Eqs. (11)–(12), the common irreversible release in Supplement I, and the numerical comparison and arbitrary-network question on page 4. The fixed archive records this comparison as an independent matrix target and interprets its concrete witness within the paper’s release model, including positive rescaling to release rate one. The paper’s question also motivates separate kurtosis comparisons.",
+  "source_digest": "7f2769a58f8790118f9ac0e6348a66beb768a0d02b3d8450b63fd813029edc56",
+  "target_id": "proposition"
+}
